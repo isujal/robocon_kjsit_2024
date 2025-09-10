@@ -1,0 +1,37 @@
+#######################################
+# Syntax Coloring Map For get_deets
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+Base_chasis	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+getDir  KEYWORD2
+getPwm	KEYWORD2
+setDir	KEYWORD2
+setPwm	KEYWORD2
+getName	KEYWORD2
+rstEnc KEYWORD2
+updateCounter   KEYWORD2
+setEncPin  KEYWORD2
+setClk	KEYWORD2
+setAntiClk	KEYWORD2
+revDir	KEYWORD2
+getMotorDetails	KEYWORD2
+killMotor KEYWORD2
+begin KEYWORD2
+getCount KEYWORD2
+stopMotors  KEYWORD2
+
+
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+

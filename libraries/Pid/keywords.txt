@@ -1,0 +1,28 @@
+#######################################
+# Syntax Coloring Map For Pid
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+Pid	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+bound	KEYWORD2
+show	KEYWORD2
+setGains	KEYWORD2
+calculate	KEYWORD2
+Rpm    KEYWORD2
+setSetPoint KEYWORD2
+resetSetPoint   KEYWORD2
+setEncConst    KEYWORD2
+
+
+
+#######################################
+# Constants (LITERAL1)
+#######################################

@@ -1,0 +1,395 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_STACK_OVERFLOW (0xc00000fd) at pc=0x6400b9a3, pid=12444, tid=0x000014fc
+#
+# JRE version: Java(TM) SE Runtime Environment (8.0_191-b12) (build 1.8.0_191-b12)
+# Java VM: Java HotSpot(TM) Client VM (25.191-b12 mixed mode windows-x86 )
+# Problematic frame:
+# C  [jSSC-2.8_x86.dll+0xb9a3]
+#
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x27e72000):  JavaThread "EventThread COM5" [_thread_in_native, id=5372, stack(0x04a60000,0x04ab0000)]
+
+siginfo: ExceptionCode=0xc00000fd, ExceptionInformation=0x00000001 0x04a60fd0 
+
+Registers:
+EAX=0x0003b4f0, EBX=0x00d57580, ECX=0x04a60fd0, EDX=0x00000000
+ESP=0x04aaefc4, EBP=0x04aaf028, ESI=0x27e72140, EDI=0x00d57594
+EIP=0x6400b9a3, EFLAGS=0x00010202
+
+Top of Stack: (sp=0x04aaefc4)
+0x04aaefc4:   000884f0 00000000 64001739 00000014
+0x04aaefd4:   28159fd0 00000001 00000004 00000000
+0x04aaefe4:   00000001 000884ec 00000001 15b6de10
+0x04aaeff4:   02d19930 00000b60 28159fd0 00000005
+0x04aaf004:   00000005 24e0bb50 00000000 24d84268
+0x04aaf014:   00000000 04aaf048 00000000 15939dd8
+0x04aaf024:   27e72000 04aaf058 02d23fe5 27e72140
+0x04aaf034:   04aaf044 00000b60 00000000 000884ec 
+
+Instructions: (pc=0x6400b9a3)
+0x6400b983:   fd ff ff eb 91 90 90 90 90 90 90 90 90 51 50 3d
+0x6400b993:   00 10 00 00 8d 4c 24 0c 72 15 81 e9 00 10 00 00
+0x6400b9a3:   83 09 00 2d 00 10 00 00 3d 00 10 00 00 77 eb 29
+0x6400b9b3:   c1 83 09 00 58 59 c3 90 90 8b 44 24 04 c7 00 ff 
+
+
+Register to memory mapping:
+
+EAX=0x0003b4f0 is an unknown value
+EBX=0x00d57580 is an unknown value
+ECX=0x04a60fd0 is pointing into the stack for thread: 0x27e72000
+EDX=0x00000000 is an unknown value
+ESP=0x04aaefc4 is pointing into the stack for thread: 0x27e72000
+EBP=0x04aaf028 is pointing into the stack for thread: 0x27e72000
+ESI=0x27e72140 is an unknown value
+EDI=0x00d57594 is an unknown value
+
+
+Stack: [0x04a60000,0x04ab0000],  sp=0x04aaefc4,  free space=315k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [jSSC-2.8_x86.dll+0xb9a3]
+J 3667  jssc.SerialNativeInterface.readBytes(JI)[B (0 bytes) @ 0x02d23fe5 [0x02d23f50+0x95]
+J 4136% C1 jssc.SerialPort$EventThread.run()V (84 bytes) @ 0x02a86280 [0x02a85fd0+0x2b0]
+v  ~StubRoutines::call_stub
+V  [jvm.dll+0x15c315]
+V  [jvm.dll+0x223ece]
+V  [jvm.dll+0x15c3ae]
+V  [jvm.dll+0x15c536]
+V  [jvm.dll+0x15c5a7]
+V  [jvm.dll+0x1002ef]
+V  [jvm.dll+0x17f550]
+V  [jvm.dll+0x17fdca]
+V  [jvm.dll+0x1c57a6]
+C  [msvcr100.dll+0x5c556]
+C  [msvcr100.dll+0x5c600]
+C  [KERNEL32.DLL+0x200c9]
+C  [ntdll.dll+0x67b4e]
+C  [ntdll.dll+0x67b1e]
+C  0x00000000
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 3667  jssc.SerialNativeInterface.readBytes(JI)[B (0 bytes) @ 0x02d23fa1 [0x02d23f50+0x51]
+J 4136% C1 jssc.SerialPort$EventThread.run()V (84 bytes) @ 0x02a86280 [0x02a85fd0+0x2b0]
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+=>0x27e72000 JavaThread "EventThread COM5" [_thread_in_native, id=5372, stack(0x04a60000,0x04ab0000)]
+  0x27e72c00 JavaThread "DestroyJavaVM" [_thread_blocked, id=8744, stack(0x02540000,0x02590000)]
+  0x27e72800 JavaThread "TimerQueue" daemon [_thread_blocked, id=8680, stack(0x2a5a0000,0x2a5f0000)]
+  0x27d7bc00 JavaThread "Batik CleanerThread" daemon [_thread_blocked, id=10924, stack(0x28bc0000,0x28c10000)]
+  0x27ce8c00 JavaThread "AWT-EventQueue-0" [_thread_in_native, id=11628, stack(0x27800000,0x27850000)]
+  0x27ce8400 JavaThread "AWT-Shutdown" [_thread_blocked, id=12284, stack(0x26ab0000,0x26b00000)]
+  0x27b56800 JavaThread "Multihomed mDNS.Timer" daemon [_thread_blocked, id=11456, stack(0x284a0000,0x284f0000)]
+  0x27b56000 JavaThread "cc.arduino.packages.discoverers.serial.SerialDiscovery" [_thread_blocked, id=3008, stack(0x285c0000,0x28610000)]
+  0x2663c400 JavaThread "AWT-Windows" daemon [_thread_in_native, id=7348, stack(0x26b40000,0x26b90000)]
+  0x26639c00 JavaThread "Java2D Disposer" daemon [_thread_blocked, id=8808, stack(0x26a20000,0x26a70000)]
+  0x25d03400 JavaThread "Service Thread" daemon [_thread_blocked, id=11348, stack(0x262c0000,0x26310000)]
+  0x25ced800 JavaThread "C1 CompilerThread0" daemon [_thread_blocked, id=11476, stack(0x26230000,0x26280000)]
+  0x25cec000 JavaThread "Attach Listener" daemon [_thread_blocked, id=9684, stack(0x261a0000,0x261f0000)]
+  0x25cea000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=7600, stack(0x26110000,0x26160000)]
+  0x25ccdc00 JavaThread "Finalizer" daemon [_thread_blocked, id=11688, stack(0x25f80000,0x25fd0000)]
+  0x25cc7c00 JavaThread "Reference Handler" daemon [_thread_blocked, id=7484, stack(0x25ef0000,0x25f40000)]
+
+Other Threads:
+  0x25cb2400 VMThread [stack: 0x04bb0000,0x04c00000] [id=11712]
+  0x25d17000 WatcherThread [stack: 0x26350000,0x263a0000] [id=10860]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap:
+ def new generation   total 75712K, used 20789K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K,  20% used [0x04c00000, 0x05949648, 0x08dc0000)
+  from space 8384K,  85% used [0x095f0000, 0x09cf4038, 0x09e20000)
+  to   space 8384K,   0% used [0x08dc0000, 0x08dc0000, 0x095f0000)
+ tenured generation   total 168000K, used 113311K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  67% used [0x0f6a0000, 0x16547c98, 0x16547e00, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+
+Card table byte_map: [0x24c00000,0x24d10000] byte_map_base: 0x24bda000
+
+Polling page: 0x00ca0000
+
+CodeCache: size=32768Kb used=2148Kb max_used=5198Kb free=30619Kb
+ bounds [0x02940000, 0x02e58000, 0x04940000]
+ total_blobs=1369 nmethods=1085 adapters=212
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 2441.187 Thread 0x25ced800 5578             java.awt.Component::areBoundsValid (29 bytes)
+Event: 2441.187 Thread 0x25ced800 nmethod 5578 0x02bb9588 code [0x02bb9690, 0x02bb978c]
+Event: 2441.560 Thread 0x25ced800 5579             javax.swing.SwingUtilities::getUnwrappedParent (22 bytes)
+Event: 2441.561 Thread 0x25ced800 nmethod 5579 0x02d67e48 code [0x02d67f60, 0x02d68038]
+Event: 2441.867 Thread 0x25ced800 5580             sun.awt.SunToolkit::getSystemEventQueueImpl (4 bytes)
+Event: 2441.867 Thread 0x25ced800 nmethod 5580 0x02bb9288 code [0x02bb93a0, 0x02bb9478]
+Event: 2442.190 Thread 0x25ced800 5581             javax.swing.RepaintManager::notifyRepaintPerformed (51 bytes)
+Event: 2442.190 Thread 0x25ced800 nmethod 5581 0x02bf2808 code [0x02bf2940, 0x02bf2ae0]
+Event: 2442.685 Thread 0x25ced800 5582             java.lang.Math::abs (11 bytes)
+Event: 2442.685 Thread 0x25ced800 nmethod 5582 0x02bb4f08 code [0x02bb5000, 0x02bb5080]
+
+GC Heap History (10 events):
+Event: 1547.910 GC heap before
+{Heap before GC invocations=10 (full 2):
+ def new generation   total 75712K, used 67328K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K, 100% used [0x04c00000, 0x08dc0000, 0x08dc0000)
+  from space 8384K,   0% used [0x08dc0000, 0x08dc0000, 0x095f0000)
+  to   space 8384K,   0% used [0x095f0000, 0x095f0000, 0x09e20000)
+ tenured generation   total 168000K, used 100799K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  59% used [0x0f6a0000, 0x1590fd58, 0x1590fe00, 0x19ab0000)
+ Metaspace       used 20934K, capacity 21477K, committed 21504K, reserved 21888K
+Event: 1547.923 GC heap after
+Heap after GC invocations=11 (full 2):
+ def new generation   total 75712K, used 2843K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K,   0% used [0x04c00000, 0x04c00000, 0x08dc0000)
+  from space 8384K,  33% used [0x095f0000, 0x098b6dd8, 0x09e20000)
+  to   space 8384K,   0% used [0x08dc0000, 0x08dc0000, 0x095f0000)
+ tenured generation   total 168000K, used 100799K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  59% used [0x0f6a0000, 0x1590fd58, 0x1590fe00, 0x19ab0000)
+ Metaspace       used 20934K, capacity 21477K, committed 21504K, reserved 21888K
+}
+Event: 2114.707 GC heap before
+{Heap before GC invocations=11 (full 2):
+ def new generation   total 75712K, used 70171K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K, 100% used [0x04c00000, 0x08dc0000, 0x08dc0000)
+  from space 8384K,  33% used [0x095f0000, 0x098b6dd8, 0x09e20000)
+  to   space 8384K,   0% used [0x08dc0000, 0x08dc0000, 0x095f0000)
+ tenured generation   total 168000K, used 100799K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  59% used [0x0f6a0000, 0x1590fd58, 0x1590fe00, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+Event: 2114.721 GC heap after
+Heap after GC invocations=12 (full 2):
+ def new generation   total 75712K, used 7500K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K,   0% used [0x04c00000, 0x04c00000, 0x08dc0000)
+  from space 8384K,  89% used [0x08dc0000, 0x095132b0, 0x095f0000)
+  to   space 8384K,   0% used [0x095f0000, 0x095f0000, 0x09e20000)
+ tenured generation   total 168000K, used 100799K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  59% used [0x0f6a0000, 0x1590fd58, 0x1590fe00, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+}
+Event: 2231.696 GC heap before
+{Heap before GC invocations=12 (full 2):
+ def new generation   total 75712K, used 74828K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K, 100% used [0x04c00000, 0x08dc0000, 0x08dc0000)
+  from space 8384K,  89% used [0x08dc0000, 0x095132b0, 0x095f0000)
+  to   space 8384K,   0% used [0x095f0000, 0x095f0000, 0x09e20000)
+ tenured generation   total 168000K, used 100799K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  59% used [0x0f6a0000, 0x1590fd58, 0x1590fe00, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+Event: 2231.711 GC heap after
+Heap after GC invocations=13 (full 2):
+ def new generation   total 75712K, used 2454K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K,   0% used [0x04c00000, 0x04c00000, 0x08dc0000)
+  from space 8384K,  29% used [0x095f0000, 0x09855828, 0x09e20000)
+  to   space 8384K,   0% used [0x08dc0000, 0x08dc0000, 0x095f0000)
+ tenured generation   total 168000K, used 107976K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  64% used [0x0f6a0000, 0x16012038, 0x16012200, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+}
+Event: 2326.556 GC heap before
+{Heap before GC invocations=13 (full 2):
+ def new generation   total 75712K, used 69782K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K, 100% used [0x04c00000, 0x08dc0000, 0x08dc0000)
+  from space 8384K,  29% used [0x095f0000, 0x09855828, 0x09e20000)
+  to   space 8384K,   0% used [0x08dc0000, 0x08dc0000, 0x095f0000)
+ tenured generation   total 168000K, used 107976K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  64% used [0x0f6a0000, 0x16012038, 0x16012200, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+Event: 2326.570 GC heap after
+Heap after GC invocations=14 (full 2):
+ def new generation   total 75712K, used 7122K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K,   0% used [0x04c00000, 0x04c00000, 0x08dc0000)
+  from space 8384K,  84% used [0x08dc0000, 0x094b4b68, 0x095f0000)
+  to   space 8384K,   0% used [0x095f0000, 0x095f0000, 0x09e20000)
+ tenured generation   total 168000K, used 107976K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  64% used [0x0f6a0000, 0x16012038, 0x16012200, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+}
+Event: 2423.966 GC heap before
+{Heap before GC invocations=14 (full 2):
+ def new generation   total 75712K, used 74450K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K, 100% used [0x04c00000, 0x08dc0000, 0x08dc0000)
+  from space 8384K,  84% used [0x08dc0000, 0x094b4b68, 0x095f0000)
+  to   space 8384K,   0% used [0x095f0000, 0x095f0000, 0x09e20000)
+ tenured generation   total 168000K, used 107976K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  64% used [0x0f6a0000, 0x16012038, 0x16012200, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+Event: 2423.992 GC heap after
+Heap after GC invocations=15 (full 2):
+ def new generation   total 75712K, used 7184K [0x04c00000, 0x09e20000, 0x0f6a0000)
+  eden space 67328K,   0% used [0x04c00000, 0x04c00000, 0x08dc0000)
+  from space 8384K,  85% used [0x095f0000, 0x09cf4038, 0x09e20000)
+  to   space 8384K,   0% used [0x08dc0000, 0x08dc0000, 0x095f0000)
+ tenured generation   total 168000K, used 113311K [0x0f6a0000, 0x19ab0000, 0x24c00000)
+   the space 168000K,  67% used [0x0f6a0000, 0x16547c98, 0x16547e00, 0x19ab0000)
+ Metaspace       used 21310K, capacity 21883K, committed 21888K, reserved 21888K
+}
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 1594.862 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x06457ce0) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.862 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x064582d8) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.864 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x06465000) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.864 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x064655a8) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.866 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x06470590) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.866 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x06470bb0) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.868 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x0647b9d0) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.868 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x0647bfb0) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.870 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x064982c0) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 1594.870 Thread 0x27e71400 Exception <a 'sun/nio/fs/WindowsException'> (0x06498968) thrown at [C:\workspace\8-2-build-windows-i586-cygwin\jdk8u191\11896\hotspot\src\share\vm\prims\jni.cpp, line 709]
+
+Events (10 events):
+Event: 2442.190 Thread 0x25ced800 flushing nmethod 0x02a24708
+Event: 2442.190 Thread 0x25ced800 flushing nmethod 0x02a24fc8
+Event: 2442.686 Thread 0x25ced800 flushing nmethod 0x02c155c8
+Event: 2442.686 Thread 0x25ced800 flushing nmethod 0x02c15808
+Event: 2442.686 Thread 0x25ced800 flushing nmethod 0x02d07e48
+Event: 2442.686 Thread 0x25ced800 flushing nmethod 0x02d1fe48
+Event: 2442.686 Thread 0x25ced800 flushing nmethod 0x02d20d08
+Event: 2442.686 Thread 0x25ced800 flushing nmethod 0x02d20f88
+Event: 2442.686 Thread 0x25ced800 flushing nmethod 0x02d38608
+Event: 2442.686 Thread 0x25ced800 flushing nmethod 0x02d38888
+
+
+Dynamic libraries:
+0x001f0000 - 0x00223000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\javaw.exe
+0x771f0000 - 0x77394000 	C:\Windows\SYSTEM32\ntdll.dll
+0x76840000 - 0x76930000 	C:\Windows\System32\KERNEL32.DLL
+0x76f40000 - 0x7717a000 	C:\Windows\System32\KERNELBASE.dll
+0x76bc0000 - 0x76c3c000 	C:\Windows\System32\ADVAPI32.dll
+0x75e60000 - 0x75f1f000 	C:\Windows\System32\msvcrt.dll
+0x76ea0000 - 0x76f16000 	C:\Windows\System32\sechost.dll
+0x75cb0000 - 0x75d6f000 	C:\Windows\System32\RPCRT4.dll
+0x755d0000 - 0x7576c000 	C:\Windows\System32\USER32.dll
+0x76820000 - 0x76838000 	C:\Windows\System32\win32u.dll
+0x75790000 - 0x757b4000 	C:\Windows\System32\GDI32.dll
+0x75d70000 - 0x75e55000 	C:\Windows\System32\gdi32full.dll
+0x76140000 - 0x761bb000 	C:\Windows\System32\msvcp_win.dll
+0x76d80000 - 0x76ea0000 	C:\Windows\System32\ucrtbase.dll
+0x745f0000 - 0x74800000 	C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.1110_none_a8625c1886757984\COMCTL32.dll
+0x76b90000 - 0x76bb5000 	C:\Windows\System32\IMM32.DLL
+0x744c0000 - 0x7457f000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\msvcr100.dll
+0x740e0000 - 0x744b3000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\client\jvm.dll
+0x75a50000 - 0x75a56000 	C:\Windows\System32\PSAPI.DLL
+0x74850000 - 0x74858000 	C:\Windows\SYSTEM32\WSOCK32.dll
+0x74860000 - 0x74888000 	C:\Windows\SYSTEM32\WINMM.dll
+0x74800000 - 0x74808000 	C:\Windows\SYSTEM32\VERSION.dll
+0x76cc0000 - 0x76d23000 	C:\Windows\System32\WS2_32.dll
+0x745c0000 - 0x745f0000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\splashscreen.dll
+0x74060000 - 0x740d4000 	C:\Windows\system32\uxtheme.dll
+0x757d0000 - 0x75a50000 	C:\Windows\System32\combase.dll
+0x74840000 - 0x7484c000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\verify.dll
+0x74030000 - 0x74052000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\java.dll
+0x75bd0000 - 0x75ca4000 	C:\Windows\System32\MSCTF.dll
+0x754d0000 - 0x75566000 	C:\Windows\System32\OLEAUT32.dll
+0x74010000 - 0x74024000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\zip.dll
+0x74830000 - 0x7483f000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x77180000 - 0x771df000 	C:\Windows\System32\bcryptPrimitives.dll
+0x73f50000 - 0x74009000 	C:\Windows\SYSTEM32\textinputframework.dll
+0x739b0000 - 0x73c2e000 	C:\Windows\System32\CoreUIComponents.dll
+0x73eb0000 - 0x73f4b000 	C:\Windows\System32\CoreMessaging.dll
+0x75f20000 - 0x75fa7000 	C:\Windows\System32\SHCORE.dll
+0x73c30000 - 0x73c59000 	C:\Windows\SYSTEM32\ntmarta.dll
+0x73d70000 - 0x73e4b000 	C:\Windows\SYSTEM32\wintypes.dll
+0x76200000 - 0x767b6000 	C:\Windows\System32\SHELL32.dll
+0x74a80000 - 0x7508d000 	C:\Windows\SYSTEM32\windows.storage.dll
+0x74a50000 - 0x74a75000 	C:\Windows\SYSTEM32\Wldp.dll
+0x75b10000 - 0x75b55000 	C:\Windows\System32\shlwapi.dll
+0x73e90000 - 0x73ea8000 	C:\Windows\SYSTEM32\profapi.dll
+0x61940000 - 0x619b3000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\listSerialsj.dll
+0x75090000 - 0x754c4000 	C:\Windows\System32\SETUPAPI.dll
+0x761c0000 - 0x761fb000 	C:\Windows\System32\cfgmgr32.dll
+0x76f20000 - 0x76f39000 	C:\Windows\System32\bcrypt.dll
+0x73d50000 - 0x73d6d000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\jnidispatch-4.2.2-win32-x86.dll
+0x76930000 - 0x76a13000 	C:\Windows\System32\Ole32.dll
+0x73d30000 - 0x73d45000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\net.dll
+0x73cd0000 - 0x73d22000 	C:\Windows\system32\mswsock.dll
+0x745b0000 - 0x745bf000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\nio.dll
+0x73860000 - 0x739a7000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\awt.dll
+0x737c0000 - 0x73860000 	C:\Windows\SYSTEM32\apphelp.dll
+0x73ca0000 - 0x73cc6000 	C:\Windows\system32\DWMAPI.DLL
+0x73780000 - 0x737b9000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\fontmanager.dll
+0x73670000 - 0x73773000 	C:\Windows\system32\opengl32.dll
+0x73630000 - 0x7366f000 	C:\Windows\SYSTEM32\GLU32.dll
+0x735f0000 - 0x73622000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\t2k.dll
+0x73c70000 - 0x73c94000 	C:\Windows\SYSTEM32\DEVOBJ.dll
+0x76d30000 - 0x76d7c000 	C:\Windows\System32\WINTRUST.dll
+0x75fb0000 - 0x760b0000 	C:\Windows\System32\CRYPT32.dll
+0x73e80000 - 0x73e8e000 	C:\Windows\SYSTEM32\MSASN1.dll
+0x735b0000 - 0x735e3000 	C:\Windows\SYSTEM32\IPHLPAPI.DLL
+0x75bc0000 - 0x75bc7000 	C:\Windows\System32\NSI.dll
+0x73590000 - 0x735a3000 	C:\Windows\SYSTEM32\CRYPTSP.dll
+0x73560000 - 0x7358f000 	C:\Windows\system32\rsaenh.dll
+0x74580000 - 0x745a5000 	C:\Windows\SYSTEM32\USERENV.dll
+0x73480000 - 0x7348a000 	C:\Windows\SYSTEM32\CRYPTBASE.dll
+0x73540000 - 0x73554000 	C:\Windows\SYSTEM32\dhcpcsvc6.DLL
+0x73520000 - 0x73536000 	C:\Windows\SYSTEM32\dhcpcsvc.DLL
+0x73490000 - 0x73520000 	C:\Windows\SYSTEM32\DNSAPI.dll
+0x73460000 - 0x73480000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\sunec.dll
+0x73450000 - 0x73459000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\sunmscapi.dll
+0x73430000 - 0x73441000 	C:\Windows\system32\napinsp.dll
+0x73410000 - 0x73426000 	C:\Windows\system32\pnrpnsp.dll
+0x73400000 - 0x73410000 	C:\Windows\system32\wshbth.dll
+0x733e0000 - 0x733f6000 	C:\Windows\system32\NLAapi.dll
+0x733d0000 - 0x733de000 	C:\Windows\System32\winrnr.dll
+0x733c0000 - 0x733c8000 	C:\Windows\System32\rasadhlp.dll
+0x73350000 - 0x733b9000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\msvcp100.dll
+0x73290000 - 0x7334e000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\msvcr100.dll
+0x284f0000 - 0x28522000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\AStylej.dll
+0x73260000 - 0x73284000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin\dcpr.dll
+0x76c40000 - 0x76cbe000 	C:\Windows\System32\clbcatq.dll
+0x730e0000 - 0x73251000 	C:\Windows\SYSTEM32\WindowsCodecs.dll
+0x730a0000 - 0x730d1000 	C:\Windows\system32\dataexchange.dll
+0x72d50000 - 0x72f30000 	C:\Windows\system32\d3d11.dll
+0x72f30000 - 0x73094000 	C:\Windows\system32\dcomp.dll
+0x72c80000 - 0x72d42000 	C:\Windows\system32\dxgi.dll
+0x72ae0000 - 0x72c74000 	C:\Windows\system32\twinapi.appcore.dll
+0x72a80000 - 0x72ad4000 	C:\Windows\system32\Ninput.dll
+0x64000000 - 0x6401b000 	C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\jSSC-2.8_x86.dll
+0x748c0000 - 0x74a48000 	C:\Windows\SYSTEM32\dbghelp.dll
+
+VM Arguments:
+jvm_args: -Dsun.java2d.d3d=false -Djna.nosys=true -Djna.nounpack=true -Djna.boot.library.name=jnidispatch-4.2.2-win32-x86 -Djna.boot.library.path=C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19/lib -Djssc.library.path=C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19/lib -DAPP_DIR=C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19 -Xms128M -Xmx512M -Dfile.encoding=UTF8 -Djava.net.preferIPv4Stack=true 
+java_command: processing.app.Base C:\Users\HP\OneDrive\Documents\Arduino\arduino_drive_final_rr1_3copy\arduino_drive_final_rr1_3copy.ino
+java_class_path (initial): C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\apple.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\arduino-core.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-anim-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-awt-util-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-bridge-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-codec-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-css-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-dom-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-ext-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-gvt-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-parser-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-rasterizer-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-script-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-squiggle-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-svg-dom-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-svgpp-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-transcoder-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-util-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\batik-xml-1.8.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\bcpg-jdk15on-152.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\bcprov-jdk15on-152.jar;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\lib\commons-codec-1.7.jar;C:\Users\HP\Downloads\arduino-1.8.19-window
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\HP\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\JetBrains\PyCharm Community Edition 2023.1.2\bin;;C:\Users\HP\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\HP\Downloads\arduino-1.8.19-windows\arduino-1.8.19\java\bin
+USERNAME=HP
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 10.0 , 64 bit Build 19041 (10.0.19041.3031)
+
+CPU:total 16 (initial active 16) (16 cores per cpu, 1 threads per core) family 25 model 80 stepping 0, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, mmxext, 3dnowpref, lzcnt, sse4a, tsc, tscinvbit, tscinv, bmi1
+
+Memory: 4k page, physical 16087932k(10160328k free), swap 18578300k(10663600k free)
+
+vm_info: Java HotSpot(TM) Client VM (25.191-b12) for windows-x86 JRE (1.8.0_191-b12), built on Oct  6 2018 08:34:23 by "java_re" with MS VC++ 10.0 (VS2010)
+
+time: Sat Jun 17 09:10:48 2023
+elapsed time: 2718 seconds (0d 0h 45m 18s)
+
